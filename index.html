@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стійкість волонтерів: модель BASIC Ph</title>
+<style>
+:root{--blue:#3950f4;--navy:#283593;--yellow:#fdda24;--cream:#fcf3c5;--paper:#fffdf4;--ink:#1d2033;--muted:#5b5f73;--line:#e4dfc4;
+--B:#a6589f;--A:#c8449c;--S:#8243b3;--I:#3a6fc4;--C:#6c6b78;--Ph:#3a8761}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Montserrat","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:var(--navy)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;padding:7px 13px;border-radius:20px}
+nav a:hover,nav a.on{background:var(--yellow);color:var(--navy)}
+header{background:var(--blue);color:#fff;padding:72px 0 64px;position:relative;overflow:hidden}
+header h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:0 0 18px;text-transform:uppercase;letter-spacing:.5px;max-width:720px}
+header p{font-size:20px;max-width:620px;margin:0;opacity:.95}
+.hl{display:inline-block;width:240px;height:10px;background:var(--yellow);border-radius:6px;margin:0 0 22px}
+.deco{position:absolute;right:-60px;top:-40px;width:420px;height:420px;opacity:.9}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--cream)}
+h2{font-size:clamp(26px,3.4vw,38px);text-transform:uppercase;color:var(--blue);margin:0 0 10px;letter-spacing:.3px}
+h3{font-size:21px;margin:0 0 8px;color:var(--navy)}
+.lead{font-size:19px;max-width:760px;color:var(--muted);margin:0 0 30px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}.deco{display:none}}
+.card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 2px 0 var(--line)}
+.note{background:#fff;border-left:6px solid var(--yellow);padding:14px 18px;border-radius:10px;font-size:15px;color:var(--muted)}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--blue);color:#fff;font:600 16px inherit;font-family:inherit;padding:12px 22px;border-radius:30px}
+.btn.sec{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.btn:disabled{opacity:.4;cursor:default}
+/* wheel */
+#wheel{width:100%;max-width:440px;display:block;margin:auto}
+#wheel .seg{cursor:pointer;transition:transform .2s,opacity .2s;transform-origin:220px 220px}
+#wheel .seg:hover,#wheel .seg.on{transform:scale(1.05)}
+#wheel text{pointer-events:none;font-family:inherit}
+.chip{display:inline-block;font-weight:700;color:#fff;border-radius:8px;padding:2px 10px;margin-right:8px}
+#detail ul{margin:6px 0 14px;padding-left:20px}
+#detail h4{margin:14px 0 2px;font-size:15px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+/* quiz */
+.q{background:#fff;border-radius:14px;padding:16px 18px;margin:0 0 10px}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{cursor:pointer}
+.opts input{position:absolute;opacity:0}
+.opts span{display:inline-block;border:2px solid var(--line);border-radius:22px;padding:6px 14px;font-size:14px;background:var(--paper)}
+.opts input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--yellow)}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 18px}
+.prog i{display:block;height:100%;background:var(--yellow);width:0;transition:width .3s}
+.part{font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--navy);font-weight:700;margin:24px 0 10px}
+.res{display:none;margin-top:26px}
+.bar{margin:10px 0}
+.bar b{display:flex;justify-content:space-between;font-size:15px}
+.bar .t{height:16px;background:var(--line);border-radius:8px;overflow:hidden;position:relative}
+.bar .t i{display:block;height:100%;border-radius:8px;transition:width .6s}
+.bar .t em{position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px dashed var(--navy)}
+/* team */
+.tm{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0}
+@media(max-width:820px){.tm{grid-template-columns:repeat(3,1fr)}}
+.tm div{background:#fff;border-radius:14px;padding:12px;text-align:center}
+.tm button{width:34px;height:34px;border-radius:50%;border:0;font-size:20px;cursor:pointer;background:var(--cream)}
+.tm .n{font-size:30px;font-weight:700;margin:4px 0}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.tool{background:#fff;border-radius:18px;padding:22px;border-top:8px solid var(--blue)}
+.tool .meta{font-size:13px;color:var(--muted);margin:0 0 8px;font-weight:600}
+.tool ol,.tool ul{padding-left:20px;margin:8px 0}
+.tags span{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:6px;padding:1px 7px;margin:2px 3px 0 0}
+details{background:#fff;border-radius:12px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+footer{background:var(--navy);color:#fff;padding:40px 0;font-size:14px}
+footer a{color:var(--yellow)}
+@media print{nav,.btn,header .deco{display:none}section{padding:24px 0;break-inside:avoid}body{font-size:13px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+<a href="#model">Модель</a><a href="#profile">Мій профіль ресурсів</a><a href="#burnout">Самоперевірка на вигорання</a><a href="#team">Карта команди</a><a href="#tools">Вправи та інструменти</a><a href="#help">Куди звернутися</a>
+</div></nav>
+
+<header>
+<svg class="deco" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="190" fill="#283593"/><circle cx="200" cy="200" r="120" fill="#3950f4"/><circle cx="200" cy="200" r="55" fill="#fdda24"/></svg>
+<div class="wrap" style="position:relative">
+<div class="hl"></div>
+<h1>Шість каналів стійкості</h1>
+<p>Модель BASIC Ph для волонтерів і команд: як людина відновлює сили, як це помітити в собі та як побудувати команду, де підтримку знаходить кожен.</p>
+</div>
+</header>
+
+<!-- MODEL -->
+<section id="model"><div class="wrap">
+<h2>Модель BASIC Ph</h2>
+<p class="lead">Ізраїльський психолог Мулі Лахад разом з Офрою Аялон описав, як люди справляються зі стресом під час обстрілів і катастроф. Головна думка: у кожної людини вже є внутрішні ресурси, і їх можна задіяти. Лахад виділив шість каналів, з перших літер яких складається назва.</p>
+<div class="grid2">
+<div>
+<svg id="wheel" viewBox="0 0 440 440" role="img" aria-label="Колесо шести каналів, натисніть на сектор"></svg>
+<p style="text-align:center;font-size:14px;color:var(--muted)">Натисніть на сектор, щоб прочитати про канал. Кольори такі самі, як у колоді «Кристали енергії».</p>
+<div class="legend" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:14px">
+<span style="background:#e6c7e2;color:#1d2033;padding:4px 10px;border-radius:20px">B · бузково-рожеві</span>
+<span style="background:#eaa3d6;color:#1d2033;padding:4px 10px;border-radius:20px">A · рожеві</span>
+<span style="background:#b98ad8;color:#1d2033;padding:4px 10px;border-radius:20px">S · фіолетові</span>
+<span style="background:#9fbdea;color:#1d2033;padding:4px 10px;border-radius:20px">I · блакитні</span>
+<span style="background:#d3d2d8;color:#1d2033;padding:4px 10px;border-radius:20px">C · сріблясті</span>
+<span style="background:#a9cdb8;color:#1d2033;padding:4px 10px;border-radius:20px">Ph · зелені</span>
+</div>
+</div>
+<div class="card" id="detail"></div>
+</div>
+<div class="grid2" style="margin-top:30px">
+<div class="note"><b>Правильного каналу немає.</b> Зазвичай у людини 2-3 улюблені канали. Під тривалим стресом вона спирається саме на них, а коли вони перекриті (немає з ким поговорити, немає часу поспати), стає вразливішою.</div>
+<div class="note"><b>Для команди це означає:</b> якщо всі командні практики про план і графік (C), тим, кому потрібні розмова (A) чи рух (Ph), вони не допоможуть. Стійка команда підтримує різні канали.</div>
+</div>
+</div></section>
+
+<!-- PROFILE QUIZ -->
+<section id="profile" class="alt"><div class="wrap">
+<h2>Мій профіль ресурсів</h2>
+<p class="lead">18 тверджень, близько 4 хвилин. Подумайте про останні складні тижні: що вам справді допомагало? Відповіді нікуди не надсилаються і зникають, коли ви закриєте сторінку.</p>
+<div class="prog"><i id="pp"></i></div>
+<div id="pq"></div>
+<button class="btn" id="pbtn" disabled>Показати мій профіль</button>
+<div class="res" id="pres">
+<div class="grid2">
+<div class="card"><svg id="radar" viewBox="0 0 360 360" style="width:100%;max-width:360px;display:block;margin:auto"></svg></div>
+<div class="card" id="ptext"></div>
+</div>
+<p class="note" style="margin-top:18px">Це вправа для саморефлексії за моделлю BASIC Ph, а не психологічний тест. Твердження складено для цієї сторінки, вони не стандартизовані.</p>
+<button class="btn sec" onclick="window.print()">Надрукувати або зберегти як PDF</button>
+</div>
+</div></section>
+
+<!-- BURNOUT -->
+<section id="burnout"><div class="wrap">
+<h2>Самоперевірка: як я зараз?</h2>
+<p class="lead">Адаптація Копенгагенського опитувальника вигорання (CBI, Kristensen та ін., 2005) для волонтерів. 19 запитань про останні кілька тижнів. Опитувальник допомагає вчасно помітити втому, але діагнозу не ставить.</p>
+<div class="prog"><i id="bp"></i></div>
+<div id="bq"></div>
+<button class="btn" id="bbtn" disabled>Порахувати результат</button>
+<div class="res" id="bres"></div>
+</div></section>
+
+<!-- TEAM -->
+<section id="team" class="alt"><div class="wrap">
+<h2>Карта ресурсів команди</h2>
+<p class="lead">Інструмент для зустрічі команди. Кожен називає два свої головні канали, а ведучий додає їх тут. Карта покаже, які канали сильні, а яких бракує, і підкаже практики.</p>
+<div class="tm" id="tm"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sec" id="treset">Очистити</button><button class="btn sec" onclick="window.print()">Надрукувати</button></div>
+<div id="tres" style="margin-top:22px"></div>
+</div></section>
+
+<!-- TOOLS -->
+<section id="tools"><div class="wrap">
+<h2>Вправи та інструменти</h2>
+<p class="lead">Практики для роботи з волонтерами й командами. Біля кожної позначено, які канали вона задіює.</p>
+<div class="tools" id="tl"></div>
+<h3 style="margin-top:40px">Як говорити з волонтером, який виснажився</h3>
+<table>
+<tr><th>Замість</th><th>Краще</th></tr>
+<tr><td>«Тобі треба відпочити»</td><td>«Я бачу, що ти багато тягнеш. Що можемо зняти з тебе цього тижня? Хто підмінить?»</td></tr>
+<tr><td>«Іншим ще важче»</td><td>«Тобі зараз важко, і це важливо. Давай подумаємо, що допоможе саме тобі»</td></tr>
+<tr><td>«Ти ж сильна, ти впораєшся»</td><td>«Ти не мусиш тягнути це сама. Що тобі зараз найпотрібніше?»</td></tr>
+<tr><td>«Чому ти пропала?»</td><td>«Як ти? Відпочинь, напиши, коли будеш готова. Ми тебе чекаємо»</td></tr>
+</table>
+</div></section>
+
+<!-- HELP -->
+<section id="help" class="alt"><div class="wrap">
+<h2>Коли потрібен фахівець</h2>
+<div class="grid2">
+<div class="card">
+<h3>Варто звернутися по допомогу, якщо</h3>
+<ul>
+<li>стан тримається понад два тижні й заважає жити;</li>
+<li>безсоння стало постійним;</li>
+<li>зникла радість від усього, що раніше тішило;</li>
+<li>з'являються думки, що не хочеться жити.</li>
+</ul>
+<p>Почніть із сімейного лікаря або психолога: схожий стан буває і через хворобу.</p>
+</div>
+<div class="card">
+<h3>Контакти</h3>
+<p><b>103 або 112</b>: загроза життю.</p>
+<p><b>Сімейний лікар</b>: може направити до психолога чи психіатра.</p>
+<p>Якщо людина каже, що не хоче жити: сприйміть серйозно, запитайте прямо, не лишайте її саму і допоможіть зв'язатися з лікарем або екстреною службою.</p>
+<p class="note">Перевірте й допишіть сюди місцеві служби психологічної підтримки вашої громади.</p>
+</div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<p><b>Джерела.</b> Lahad M., Shacham M., Ayalon O. (eds). <a href="https://www.hachette.co.uk/titles/professor-mooli-lahad/the-basic-ph-model-of-coping-and-resiliency/9780857004765/">The “BASIC Ph” Model of Coping and Resiliency</a>. Jessica Kingsley, 2012. ·
+Kristensen T. S. et al. <a href="https://doi.org/10.1080/02678370500297720">The Copenhagen Burnout Inventory</a>. Work &amp; Stress, 2005. ·
+<a href="https://antaresfoundation.org/resources/">Antares Foundation: Managing Stress in Humanitarian Workers</a>. ·
+<a href="https://www.who.int/news-room/detail/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases">ВООЗ: вигорання як явище, пов'язане з роботою</a>.</p>
+<p>Українська адаптація опитувальника робоча, не валідована. Матеріали призначені для самопізнання і не замінюють консультацію фахівця.</p>
+<p>Ксенія Ємшина-Гоцко · <a href="https://learnlab.digital">learnlab.digital</a> · лабораторія досвіду</p>
+</div></footer>
+
+<script>
+const CH=[
+{k:"B",name:"Переконання",en:"Belief",col:"var(--B)",hex:"#a6589f",
+ what:"Сили дають цінності, сенс, віра, відчуття місії.",
+ signs:["Питаю себе «навіщо я це роблю?» і знаходжу відповідь","Підтримують традиції, молитва, принципи","Важливо, що моя справа комусь допомагає"],
+ help:["Згадати, заради кого ми це робимо","Читати листи й відгуки тих, кому допомогли","Ритуали команди: подяка, спільне завершення справи"],
+ team:"Щомісяця читати вголос одну історію людини, якій допомогла команда.",
+ risk:"Коли сенс стає обов'язком: «я не маю права втомлюватися, бо це важливо»."},
+{k:"A",name:"Емоції",en:"Affect",col:"var(--A)",hex:"#c8449c",
+ what:"Сили дає можливість прожити й висловити почуття.",
+ signs:["Легшає, коли виговорюся","Допомагає поплакати, посміятися, покричати","Пишу, малюю, слухаю музику, щоб прожити стан"],
+ help:["Дозволити собі сказати «мені важко»","Щоденник, музика, творчість","Розмова з людиною, яка слухає без порад"],
+ team:"Коло «як ти?» раз на тиждень, де можна чесно сказати про стан і за це не соромлять.",
+ risk:"Коли емоції нікуди виливати, вони накопичуються й виходять зривами."},
+{k:"S",name:"Стосунки",en:"Social",col:"var(--S)",hex:"#8243b3",
+ what:"Сили дає підтримка інших людей, приналежність до групи.",
+ signs:["Найбільше допомагає побути серед своїх","Важливо мати роль у команді","Легше, коли ми робимо справу разом"],
+ help:["Напарник на кожній зміні","Не лишатися наодинці з важким","Спільні неробочі зустрічі"],
+ team:"Система напарників: у кожного є «бадді», який раз на тиждень питає, як справи.",
+ risk:"Коли команда розпадається або людина ізолюється, цей канал перекривається першим."},
+{k:"I",name:"Уява",en:"Imagination",col:"var(--I)",hex:"#3a6fc4",
+ what:"Сили дають гумор, творчість, мрії, здатність уявити інше майбутнє.",
+ signs:["Рятує гумор, навіть «чорний»","Допомагає мріяти й планувати майбутнє","Відволікають книжки, фільми, ігри"],
+ help:["Дозволити собі гумор і гру","Уявляти «після»: що зроблю, коли це скінчиться","Творчі завдання, що не пов'язані з роботою"],
+ team:"Чат команди без робочих тем; гра чи творче завдання на кожній зустрічі.",
+ risk:"Коли уява малює лише найгірші сценарії, вона виснажує замість підтримувати."},
+{k:"C",name:"Розум",en:"Cognition",col:"var(--C)",hex:"#6c6b78",
+ what:"Сили дають інформація, розуміння ситуації, план і порядок.",
+ signs:["Спокійніше, коли знаю, що відбувається","Допомагає скласти план або список","Розбираюся в причинах, шукаю рішення"],
+ help:["Чіткий графік і ролі","Перевірена інформація замість чуток","Розбити велике завдання на кроки"],
+ team:"Коротка нарада на початку зміни: що робимо, хто за що відповідає, хто кого підмінює.",
+ risk:"Коли все контролюю й не можу зупинити думки, розум стає джерелом безсоння."},
+{k:"Ph",name:"Тіло",en:"Physiology",col:"var(--Ph)",hex:"#3a8761",
+ what:"Сили дають рух, сон, їжа, фізична дія, відпочинок.",
+ signs:["Легшає після прогулянки чи спорту","Допомагає щось робити руками","Помічаю, що без сну й їжі все гірше"],
+ help:["Вода, їжа й перерва на кожній зміні","Рух хоча б 10 хвилин на день","Сон за розкладом, вихідний для кожного"],
+ team:"Обов'язкова перерва й перекус на зміні; вихідний після кількох днів поспіль.",
+ risk:"Коли тіло працює на межі, інші канали теж перестають допомагати."}];
+const byK=Object.fromEntries(CH.map(c=>[c.k,c]));
+
+/* wheel */
+(function(){
+ const s=document.getElementById("wheel"),cx=220,cy=220,R=200,r=70,ns="http://www.w3.org/2000/svg";
+ const pt=(a,rad)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];
+ CH.forEach((c,i)=>{
+  const a0=-Math.PI/2+i*Math.PI/3+0.02,a1=a0+Math.PI/3-0.04,[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[x2,y2]=pt(a1,r),[x3,y3]=pt(a0,r);
+  const g=document.createElementNS(ns,"g");g.setAttribute("class","seg");g.dataset.k=c.k;g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",c.k+" "+c.name);
+  const p=document.createElementNS(ns,"path");p.setAttribute("d",`M${x0},${y0}A${R},${R} 0 0 1 ${x1},${y1}L${x2},${y2}A${r},${r} 0 0 0 ${x3},${y3}Z`);p.setAttribute("fill",c.hex);g.appendChild(p);
+  const am=(a0+a1)/2,[tx,ty]=pt(am,140);
+  const t1=document.createElementNS(ns,"text");t1.setAttribute("x",tx);t1.setAttribute("y",ty-4);t1.setAttribute("text-anchor","middle");t1.setAttribute("fill","#fff");t1.setAttribute("font-size","34");t1.setAttribute("font-weight","800");t1.textContent=c.k;g.appendChild(t1);
+  const t2=document.createElementNS(ns,"text");t2.setAttribute("x",tx);t2.setAttribute("y",ty+20);t2.setAttribute("text-anchor","middle");t2.setAttribute("fill","#fff");t2.setAttribute("font-size","14");t2.setAttribute("font-weight","600");t2.textContent=c.name;g.appendChild(t2);
+  g.addEventListener("click",()=>show(c.k));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(c.k)}});
+  s.appendChild(g);
+ });
+ const ci=document.createElementNS(ns,"circle");ci.setAttribute("cx",cx);ci.setAttribute("cy",cy);ci.setAttribute("r",r-8);ci.setAttribute("fill","#fdda24");s.appendChild(ci);
+ const tc=document.createElementNS(ns,"text");tc.setAttribute("x",cx);tc.setAttribute("y",cy+8);tc.setAttribute("text-anchor","middle");tc.setAttribute("font-size","22");tc.setAttribute("font-weight","800");tc.setAttribute("fill","#283593");tc.textContent="Я";s.appendChild(tc);
+ show("B");
+})();
+function show(k){
+ const c=byK[k];document.querySelectorAll("#wheel .seg").forEach(g=>g.classList.toggle("on",g.dataset.k===k));
+ document.getElementById("detail").innerHTML=`<h3><span class="chip" style="background:${c.hex}">${c.k}</span>${c.name} <small style="color:var(--muted);font-weight:500">${c.en}</small></h3>
+ <p>${c.what}</p><h4>Це ваш канал, якщо</h4><ul>${c.signs.map(x=>"<li>"+x+"</li>").join("")}</ul>
+ <h4>Що допомагає</h4><ul>${c.help.map(x=>"<li>"+x+"</li>").join("")}</ul>
+ <h4>Практика для команди</h4><p>${c.team}</p><h4>На що зважати</h4><p>${c.risk}</p>`;
+}
+
+/* profile quiz */
+const PQ=[["B","Мені допомагає думка, навіщо я це роблю"],["A","Мені стає легше, коли я виговорюся або поплачу"],["S","Найбільше сил дає час із близькими людьми"],["I","Мене рятує гумор, навіть у важкі дні"],["C","Я заспокоююся, коли маю план або список справ"],["Ph","Після прогулянки чи руху мені легшає"],
+["B","Мене тримають мої цінності, віра чи принципи"],["A","Музика, малювання чи письмо допомагають прожити стан"],["S","Мені важливо бути частиною команди чи спільноти"],["I","Я відволікаюся на книжки, фільми, ігри, мрії"],["C","Мені спокійніше, коли я знаю, що відбувається"],["Ph","Я швидко помічаю, що без сну й їжі мені гірше"],
+["B","Сили додає відчуття, що моя справа комусь потрібна"],["A","Мені важливо, щоб мої почуття хтось вислухав"],["S","Коли важко, я звертаюся до інших по допомогу"],["I","Я люблю уявляти, що буду робити, коли все минеться"],["C","Я шукаю причини проблеми й варіанти рішень"],["Ph","Робота руками чи спорт допомагають зняти напругу"]];
+const PO=["Зовсім не про мене","Трохи","Здебільшого","Точно про мене"];
+mkQuiz("pq",PQ.map((q,i)=>({t:q[1],o:PO})),"pp","pbtn");
+document.getElementById("pbtn").onclick=()=>{
+ const v=read("pq",PQ.length),sc={};CH.forEach(c=>sc[c.k]=0);PQ.forEach((q,i)=>sc[q[0]]+=v[i]);
+ const pct=k=>Math.round(sc[k]/9*100),sorted=CH.map(c=>c.k).sort((a,b)=>sc[b]-sc[a]);
+ radar(CH.map(c=>pct(c.k)));
+ const top=sorted.slice(0,2),low=sorted.slice(-2);
+ document.getElementById("ptext").innerHTML=`<h3>Ваші головні канали</h3>${top.map(k=>`<p><span class="chip" style="background:${byK[k].hex}">${k}</span><b>${byK[k].name}.</b> ${byK[k].help[0]}. ${byK[k].help[1]}.</p>`).join("")}
+ <h3 style="margin-top:18px">Канали, які можна розвинути</h3><p>${low.map(k=>`<span class="chip" style="background:${byK[k].hex}">${k}</span>${byK[k].name}`).join(" &nbsp; ")}</p>
+ <p>Спробуйте одну маленьку дію з цих каналів цього тижня. Наприклад: ${byK[low[0]].help[0].toLowerCase()}.</p>
+ <h3 style="margin-top:18px">Що сказати команді</h3><p>«Коли мені важко, мені найбільше допомагає ${byK[top[0]].name.toLowerCase()} і ${byK[top[1]].name.toLowerCase()}». Так колеги знатимуть, як вас підтримати.</p>`;
+ reveal("pres");
+};
+function radar(vals){
+ const s=document.getElementById("radar"),cx=180,cy=180,R=130;let h="";
+ const p=(i,f)=>{const a=-Math.PI/2+i*Math.PI/3;return[cx+R*f*Math.cos(a),cy+R*f*Math.sin(a)]};
+ [0.25,0.5,0.75,1].forEach(f=>{h+=`<polygon points="${CH.map((c,i)=>p(i,f).join(",")).join(" ")}" fill="none" stroke="#e4dfc4"/>`});
+ CH.forEach((c,i)=>{const[x,y]=p(i,1);h+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e4dfc4"/>`;const[lx,ly]=p(i,1.2);h+=`<text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="16" font-weight="800" fill="${c.hex}">${c.k}</text>`});
+ h+=`<polygon points="${vals.map((v,i)=>p(i,Math.max(v,4)/100).join(",")).join(" ")}" fill="rgba(57,80,244,.25)" stroke="#3950f4" stroke-width="3"/>`;
+ vals.forEach((v,i)=>{const[x,y]=p(i,Math.max(v,4)/100);h+=`<circle cx="${x}" cy="${y}" r="6" fill="${CH[i].hex}"/>`});
+ s.innerHTML=h;
+}
+
+/* burnout */
+const F=["Завжди","Часто","Іноді","Рідко","Ніколи"],D=["Дуже сильно","Сильно","Частково","Мало","Зовсім мало"];
+const BQ=[
+["A","Як часто ви почуваєтеся втомленими?",F],["A","Як часто ви фізично виснажені?",F],["A","Як часто ви емоційно виснажені?",F],["A","Як часто ви думаєте: «Я більше не можу»?",F],["A","Як часто ви почуваєтеся знесиленими?",F],["A","Як часто ви почуваєтеся слабкими й легко хворієте?",F],
+["B","Наскільки волонтерство виснажує вас емоційно?",D],["B","Наскільки ви почуваєтеся «вигорілими» через волонтерство?",D],["B","Наскільки волонтерство вас засмучує?",D],["B","Чи почуваєтеся ви знесиленими наприкінці дня волонтерства?",F],["B","Чи ви виснажені вже зранку від думки про ще один такий день?",F],["B","Чи відчуваєте, що кожна година волонтерства вас утомлює?",F],["B","Чи вистачає вам сил на родину й друзів у вільний час?",F,1],
+["C","Наскільки вам важко працювати з людьми, яким ви допомагаєте?",D],["C","Наскільки вас засмучує робота з ними?",D],["C","Наскільки ця робота забирає ваші сили?",D],["C","Наскільки ви відчуваєте, що віддаєте більше, ніж отримуєте?",D],["C","Чи втомилися ви від роботи з людьми, яким допомагаєте?",F],["C","Чи замислюєтеся, скільки ще зможете цим займатися?",F]];
+const BN={A:"Загальна втома",B:"Втома від волонтерства",C:"Втома від допомоги людям"};
+const BT={A:"Втома загальна, не лише від волонтерства. Подивіться на сон, навантаження вдома й на роботі. Можливо, варто менше брати на себе в усіх сферах.",
+B:"Забагато волонтерства або воно погано організоване. Поговоріть із координатором: що зняти, кому передати, коли у вас вихідний.",
+C:"Важко саме з людьми, яким ви допомагаєте. Потрібні перерви між зустрічами, напарник, можливість обговорити складні випадки в команді."};
+let bh="";["A","B","C"].forEach(p=>{bh+=`<div class="part">Частина ${p==="A"?"А":p==="B"?"Б":"В"}. ${p==="A"?"Як ви загалом":p==="B"?"Ваше волонтерство":"Люди, яким ви допомагаєте"}</div><div id="bq${p}"></div>`});
+document.getElementById("bq").innerHTML=bh;
+const bIdx={A:[],B:[],C:[]};BQ.forEach((q,i)=>bIdx[q[0]].push(i));
+["A","B","C"].forEach(p=>{document.getElementById("bq"+p).innerHTML=bIdx[p].map(i=>qHTML("bq",i,BQ[i][1],BQ[i][2],i+1)).join("")});
+bindQuiz("bq",BQ.length,"bp","bbtn");
+document.getElementById("bbtn").onclick=()=>{
+ const v=read("bq",BQ.length),sc={};
+ ["A","B","C"].forEach(p=>{const xs=bIdx[p].map(i=>{const s=v[i]*25;return BQ[i][3]?100-s:s});sc[p]=Math.round(xs.reduce((a,b)=>a+b,0)/xs.length)});
+ const high=["A","B","C"].filter(p=>sc[p]>=50);
+ let h=`<div class="card"><h3>Ваш результат</h3><p style="font-size:14px;color:var(--muted)">Шкала від 0 до 100. Пунктирна лінія на позначці 50: у дослідженнях за цим опитувальником бал від 50 часто вважають сигналом звернути увагу.</p>`;
+ ["A","B","C"].forEach(p=>{const c=sc[p]>=75?"#e8505b":sc[p]>=50?"#f29e1f":"#2f9e57";h+=`<div class="bar"><b><span>${BN[p]}</span><span>${sc[p]}</span></b><div class="t"><i style="width:${sc[p]}%;background:${c}"></i><em></em></div></div>`});
+ h+=`<h3 style="margin-top:22px">Що це означає</h3>`;
+ if(!high.length)h+=`<p>Зараз ваш ресурс є. Збережіть те, що вже допомагає: подивіться на свій профіль ресурсів вище й назвіть, що з цього варто робити регулярно.</p>`;
+ else high.forEach(p=>h+=`<p><b>${BN[p]}:</b> ${BT[p]}</p>`);
+ if(high.length===3)h+=`<p class="note">Високі бали в усіх частинах. Якщо такий стан тримається понад два тижні, варто поговорити із сімейним лікарем або психологом. Це не слабкість, а турбота про себе.</p>`;
+ h+=`<p><b>Мій перший крок цього тижня:</b> ______________________________</p><p><b>Кому я про це скажу:</b> ______________________________</p>
+ <p class="note">Опитувальник показує стан зараз і не ставить діагнозу. Повторіть його через місяць, щоб побачити зміни. Якщо з'являються думки, що не хочеться жити, не лишайтеся з цим наодинці: <a href="#help">куди звернутися</a>.</p>
+ <button class="btn sec" onclick="window.print()">Надрукувати або зберегти як PDF</button></div>`;
+ const r=document.getElementById("bres");r.innerHTML=h;reveal("bres");
+};
+
+/* generic quiz helpers */
+function qHTML(id,i,t,opts,num){return `<div class="q"><p>${num?num+". ":""}${t}</p><div class="opts">${opts.map((o,j)=>`<label><input type="radio" name="${id}${i}" value="${j}"><span>${o}</span></label>`).join("")}</div></div>`}
+function mkQuiz(id,qs,pid,bid){document.getElementById(id).innerHTML=qs.map((q,i)=>qHTML(id,i,q.t,q.o,i+1)).join("");bindQuiz(id,qs.length,pid,bid)}
+function bindQuiz(id,n,pid,bid){document.getElementById(id).addEventListener("change",()=>{const k=document.querySelectorAll(`#${id} input:checked`).length;document.getElementById(pid).style.width=(k/n*100)+"%";document.getElementById(bid).disabled=k<n})}
+function read(id,n){const v=[];for(let i=0;i<n;i++){const e=document.querySelector(`input[name="${id}${i}"]:checked`);v.push(+e.value)}
+ // profile: index 0..3 = 0..3 points; burnout: index 0 (Завжди) = 4 ... handled by caller
+ return id==="pq"?v:v.map(x=>4-x)}
+function reveal(id){const e=document.getElementById(id);e.style.display="block";e.scrollIntoView({behavior:"smooth",block:"start"})}
+
+/* team map */
+const tc={};CH.forEach(c=>tc[c.k]=0);
+function drawTeam(){
+ document.getElementById("tm").innerHTML=CH.map(c=>`<div style="border-top:6px solid ${c.hex}"><div style="font-weight:800;color:${c.hex};font-size:20px">${c.k}</div><div style="font-size:13px">${c.name}</div><div class="n">${tc[c.k]}</div><button aria-label="менше ${c.name}" onclick="tc['${c.k}']=Math.max(0,tc['${c.k}']-1);drawTeam()">−</button> <button aria-label="більше ${c.name}" onclick="tc['${c.k}']++;drawTeam()">+</button></div>`).join("");
+ const tot=CH.reduce((a,c)=>a+tc[c.k],0),out=document.getElementById("tres");
+ if(!tot){out.innerHTML=`<p class="note">Додайте позначки: кожен учасник дає дві, по одній за кожен свій головний канал.</p>`;return}
+ const mx=Math.max(...CH.map(c=>tc[c.k])),weak=CH.filter(c=>tc[c.k]<=Math.max(1,mx*0.25));
+ let h=`<div class="card"><h3>Карта команди · позначок: ${tot}</h3>`;
+ CH.forEach(c=>{h+=`<div class="bar"><b><span>${c.k} · ${c.name}</span><span>${tc[c.k]}</span></b><div class="t"><i style="width:${tc[c.k]/mx*100}%;background:${c.hex}"></i></div></div>`});
+ h+=`<h3 style="margin-top:20px">Яких практик може бракувати</h3>`;
+ weak.forEach(c=>h+=`<p><span class="chip" style="background:${c.hex}">${c.k}</span><b>${c.name}.</b> ${c.team}</p>`);
+ h+=`<p><b>Питання для обговорення:</b> хто в нашій команді лишається без підтримки, якщо ми робимо лише те, що зручно більшості? Яку одну практику введемо з наступного тижня і хто за неї відповідає?</p></div>`;
+ out.innerHTML=h;
+}
+drawTeam();document.getElementById("treset").onclick=()=>{CH.forEach(c=>tc[c.k]=0);drawTeam()};
+
+/* tools */
+const TL=[
+{t:"Карта ресурсів команди",m:"15-20 хв · група 4-25",c:["B","A","S","I","C","Ph"],d:`<ol><li>Кожен позначає два канали, що дають сили саме йому.</li><li>Збираєте спільну карту (розділ вище).</li><li>На кожен канал команда записує одну регулярну практику: що, хто відповідає, як часто.</li></ol>`},
+{t:"Рюкзак команди",m:"12 хв · пари",c:["C","S"],d:`<ol><li>Кожен виписує 6-8 справ команди за два тижні.</li><li>Позначає: ○ справді наше, △ взяли, бо більше нікому, ✕ ніхто не помітить, якщо зникне.</li><li>У парі для одного △ чи ✕ вирішує: зняти, передати, скоротити чи робити по черзі.</li></ol>`},
+{t:"Фраза межі",m:"10 хв · трійки",c:["A","C"],d:`<p>Формула: <b>Чую, що… / Можу… / Не можу… / Пропоную…</b></p><p>«Чую, що це терміново. Можу взяти завтра з дев'ятої. Сьогодні ввечері не можу. Зараз чергує Андрій, ось його номер».</p><p>Три раунди по 2 хвилини: хто просить, хто відповідає, хто спостерігає.</p>`},
+{t:"Коло трьох запитань",m:"3-5 хв · після кожної зміни",c:["S","C","A"],d:`<ul><li>Що ми сьогодні зробили?</li><li>Що завтра зробити інакше?</li><li>Хто завтра відпочиває і хто його підмінить?</li></ul><p>Говоримо про роботу, а не про пережите.</p>`},
+{t:"Опора 5-4-3",m:"2 хв · для тих, кого розганяє",c:["Ph","C"],d:`<p>Очі відкриті. Стопи в підлогу, спина до спинки. Подумки назвіть 5 речей, які бачите, 4 дотики до поверхонь, 3 звуки. Хто хоче, робить видих довшим за вдих.</p>`},
+{t:"Рух і контакт",m:"2 хв · для тих, хто завмер",c:["Ph","S"],d:`<p>Встати, потиснути долонею в долоню, розім'яти плечі, підійти до людини, з якою сьогодні ще не говорили, і привітатися.</p>`},
+{t:"Історія з шести частин",m:"20-30 хв · індивідуально або в парах",c:["I","B","A"],d:`<p>Метод Лахада для пошуку ресурсів через уяву. Людина малює казку з шести кадрів: герой, його мета, перешкода, хто допомагає, що відбувається, чим закінчується. Ведучий звертає увагу, через які канали герой долає перешкоду.</p><p style="font-size:14px;color:var(--muted)">Для глибокої роботи потрібна підготовка ведучого. Не використовуйте для розмови про травматичний досвід.</p>`},
+{t:"Напарник («бадді»)",m:"постійна практика",c:["S","A"],d:`<p>Кожен волонтер має напарника. Раз на тиждень коротке повідомлення: «Як ти? Що зняти з тебе цього тижня?». Новачків ставимо в пару з досвідченими.</p>`},
+{t:"Сенс і визнання",m:"5 хв · на зустрічі команди",c:["B","S"],d:`<p>Кожен називає одну річ, яку команда зробила добре цього тижня. Координатор записує й раз на місяць показує список.</p><p>Визнання різне: комусь подяка при всіх, комусь тихе особисте повідомлення.</p>`},
+{t:"Картка домовленості",m:"5 хв · наприкінці навчання чи зустрічі",c:["C","B"],d:`<ul><li>Знімаємо з команди: …</li><li>Наша фраза межі: …</li><li>Щотижня робимо для профілактики виснаження: …</li><li>Перший крок до (дата): …</li></ul>`},
+{t:"Правила для координатора",m:"організація",c:["C","Ph"],d:`<ul><li>Нова справа лише замість старої.</li><li>На кожну роль є заміна.</li><li>Години зв'язку та черговий на вечір.</li><li>Межа на тривалість зміни, вихідний після кількох днів поспіль.</li><li>Керівники теж беруть вихідні.</li></ul>`}];
+document.getElementById("tl").innerHTML=TL.map(x=>`<div class="tool" style="border-top-color:${byK[x.c[0]].hex}"><h3>${x.t}</h3><p class="meta">${x.m}</p><div class="tags">${x.c.map(k=>`<span style="background:${byK[k].hex}">${k}</span>`).join("")}</div>${x.d}</div>`).join("");
+
+/* nav highlight */
+const secs=[...document.querySelectorAll("section")],links=[...document.querySelectorAll("nav a")];
+addEventListener("scroll",()=>{let cur="";secs.forEach(s=>{if(scrollY>=s.offsetTop-120)cur=s.id});links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))});
+</script>
+</body>
+</html>
